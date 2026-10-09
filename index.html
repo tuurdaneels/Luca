@@ -135,7 +135,16 @@
 
   .hero-center { display: grid; place-items: center; text-align: center; padding: 40px 0; }
   .parallax { will-change: transform; transform: translate3d(0, calc(var(--sy, 0) * -.18px), 0); }
-  .hero-center .spark { width: clamp(24px, 2.4vw, 32px); height: auto; aspect-ratio: 36 / 40; margin: 0 auto; color: var(--ink); }
+  /* Ster boven de "a"; -.05em compenseert de letterspatie na de laatste letter. */
+  .wordmark .a { position: relative; display: inline-block; }
+  .wordmark .a .spark {
+    position: absolute; left: calc(50% - .05em); bottom: calc(100% - .2em);
+    width: clamp(24px, .16em, 44px); height: auto; aspect-ratio: 36 / 40;
+    color: var(--ink); margin-left: calc(clamp(24px, .16em, 44px) / -2);
+  }
+  .js .wordmark .a .spark { opacity: 0; transform: scale(0) rotate(-90deg); transition: opacity 1s ease 1.3s, transform 1.6s var(--ease) 1.3s; }
+  .loaded .wordmark .a .spark { opacity: 1; transform: none; }
+  .wordmark .a .spark use { animation: twinkle 5s ease-in-out 3s infinite; transform-origin: center; transform-box: fill-box; }
 
   .logo { transition: opacity 1.8s ease .2s, filter 2.2s var(--ease) .2s; }
   .js .logo { opacity: 0; filter: blur(12px); }
@@ -425,8 +434,7 @@
 
       <div class="hero-center">
         <div class="parallax">
-          <svg class="spark twinkle fade" style="--d:.9s" aria-hidden="true"><use href="#spark"/></svg>
-          <div class="logo"><h1 class="wordmark">Luca</h1></div>
+          <div class="logo"><h1 class="wordmark">Luc<span class="a">a<svg class="spark" aria-hidden="true"><use href="#spark"/></svg></span></h1></div>
           <p class="subline fade" style="--d:1.2s; margin:0">Bistro <i>&amp;</i> Maison</p>
         </div>
       </div>
@@ -459,7 +467,7 @@
         <svg class="bg-spark" aria-hidden="true"><use href="#spark"/></svg>
         <div class="card-top" data-stagger style="--d:.25s"><span class="num">01</span><span class="pill tag" data-i18n="b.label">De bistro</span></div>
         <h2 data-split style="--d:0.35s">Bistro <i>Luca</i></h2>
-        <p data-reveal style="--d:.55s" data-i18n="b.text">Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft — zonder franjes, met veel zorg.</p>
+        <p data-reveal style="--d:.55s" data-i18n="b.text">Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft. Zonder franjes, met veel zorg.</p>
         <ul class="chips" data-stagger style="--d:.7s">
           <li data-i18n="b.c1">Seizoenskeuken</li>
           <li data-i18n="b.c2">Wijnkelder</li>
@@ -470,7 +478,7 @@
         <svg class="bg-spark" aria-hidden="true"><use href="#spark"/></svg>
         <div class="card-top" data-stagger style="--d:.37s"><span class="num">02</span><span class="pill tag" data-i18n="m.label">De gîte</span></div>
         <h2 data-split style="--d:0.47s">Maison <i>Luca</i></h2>
-        <p data-reveal style="--d:.67s" data-i18n="m.text">Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon — op wandelafstand van Durbuy.</p>
+        <p data-reveal style="--d:.67s" data-i18n="m.text">Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon. Op wandelafstand van Durbuy.</p>
         <ul class="chips" data-stagger style="--d:.82s">
           <li data-i18n="m.c1">Gîte</li>
           <li data-i18n="m.c2">Rust &amp; groen</li>
@@ -563,10 +571,10 @@
       'intro.label': 'Het verhaal',
       'intro.text': 'In de heuvels van de Ourthe opent binnenkort een kleine bistro met een groot hart. Een plek om <em>traag</em> te tafelen, goed te drinken en te blijven <em>logeren</em>.',
       'b.label': 'De bistro',
-      'b.text': 'Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft — zonder franjes, met veel zorg.',
+      'b.text': 'Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft. Zonder franjes, met veel zorg.',
       'b.c1': 'Seizoenskeuken', 'b.c2': 'Wijnkelder', 'b.c3': 'Een handvol tafels',
       'm.label': 'De gîte',
-      'm.text': 'Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon — op wandelafstand van Durbuy.',
+      'm.text': 'Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon. Op wandelafstand van Durbuy.',
       'm.c1': 'Gîte', 'm.c2': 'Rust &amp; groen', 'm.c3': 'Vlak bij Durbuy',
       'nl.label': 'Nieuwsbrief',
       'nl.title': 'Schuif als eerste aan.',
@@ -594,10 +602,10 @@
       'intro.label': 'L’histoire',
       'intro.text': 'Au creux des collines de l’Ourthe ouvrira bientôt un petit bistro au grand cœur. Un lieu pour dîner <em>sans hâte</em>, bien boire et <em>prolonger</em> le séjour.',
       'b.label': 'Le bistro',
-      'b.text': 'Quelques tables, une carte courte qui suit le fil des saisons et une cave choisie avec soin. Une cuisine sincère, nourrie par le terroir — sans artifice, avec beaucoup d’attention.',
+      'b.text': 'Quelques tables, une carte courte qui suit le fil des saisons et une cave choisie avec soin. Une cuisine sincère, nourrie par le terroir. Sans artifice, avec beaucoup d’attention.',
       'b.c1': 'Cuisine de saison', 'b.c2': 'Cave à vins', 'b.c3': 'Quelques tables',
       'm.label': 'Le gîte',
-      'm.text': 'Notre gîte, pensé pour se ressourcer pleinement. De l’espace, du silence et de la verdure à perte de vue — à quelques pas de Durbuy.',
+      'm.text': 'Notre gîte, pensé pour se ressourcer pleinement. De l’espace, du silence et de la verdure à perte de vue. À quelques pas de Durbuy.',
       'm.c1': 'Gîte', 'm.c2': 'Calme &amp; verdure', 'm.c3': 'Près de Durbuy',
       'nl.label': 'Newsletter',
       'nl.title': 'Soyez les premiers à table.',
@@ -625,10 +633,10 @@
       'intro.label': 'The story',
       'intro.text': 'In the hills of the Ourthe valley, a small bistro with a big heart is about to open. A place to dine <em>slowly</em>, drink well and <em>stay the night</em>.',
       'b.label': 'The bistro',
-      'b.text': 'A handful of tables, a short menu that follows the seasons and a carefully curated cellar. Honest cooking with what the region gives us — no frills, plenty of care.',
+      'b.text': 'A handful of tables, a short menu that follows the seasons and a carefully curated cellar. Honest cooking with what the region gives us. No frills, plenty of care.',
       'b.c1': 'Seasonal cooking', 'b.c2': 'Wine cellar', 'b.c3': 'A handful of tables',
       'm.label': 'The guesthouse',
-      'm.text': 'Our holiday home, made for slowing down. Space, silence and green as far as the eye can see — a short walk from Durbuy.',
+      'm.text': 'Our holiday home, made for slowing down. Space, silence and green as far as the eye can see. A short walk from Durbuy.',
       'm.c1': 'Holiday home', 'm.c2': 'Quiet &amp; green', 'm.c3': 'Near Durbuy',
       'nl.label': 'Newsletter',
       'nl.title': 'Be the first at the table.',
