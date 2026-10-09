@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luca — Bistro &amp; Maison · Durbuy | Binnenkort</title>
+<meta name="description" content="Luca — een intieme bistro en gîte in Barvaux-sur-Ourthe, Durbuy. Opening september 2027. Schrijf je in voor de nieuwsbrief.">
+<meta name="theme-color" content="#f4f0e9">
+<link rel="canonical" href="https://www.luca-bistro.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.luca-bistro.com/">
+<meta property="og:title" content="Luca — Bistro & Maison">
+<meta property="og:description" content="Un peu de vin, un bon festin, et l’envie de revenir demain. Opening september 2027.">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:locale:alternate" content="fr_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a89a86'/%3E%3Cpath d='M32 8C32.9 26 34.6 30.6 52 32C34.6 33.4 32.9 38 32 56C31.1 38 29.4 33.4 12 32C29.4 30.6 31.1 26 32 8Z' fill='%23f4f0e9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400&family=DM+Sans:opsz,wght@9..40,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    --paper: #f4f0e9;
+    --paper-2: #ece6dc;
+    --taupe: #a89a86;
+    --taupe-lt: #b8ab97;
+    --taupe-dk: #978873;
+    --ink: #2b2926;
+    --ink-2: #4b4640;
+    --ink-3: #6f685f;
+    --line: rgba(43, 41, 38, .14);
+    --sage: #dfe3d4;
+    --moss: #3f4838;
+    --moss-2: #4b5543;
+    --leaf: #c6cfb3;
+    --logo: "Comfortaa", "Quicksand", system-ui, sans-serif;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --gutter: clamp(16px, 4vw, 64px);
+    --frame: clamp(10px, 1.2vw, 16px);
+    --radius: clamp(20px, 2.4vw, 34px);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--paper); color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 350;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ——— Sparkle ——— */
+  .spark { display: block; overflow: visible; }
+  .spark path { fill: currentColor; }
+  .twinkle { animation: twinkle 5s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    45% { transform: scale(.7) rotate(16deg); opacity: .75; }
+    55% { transform: scale(1.08) rotate(0deg); opacity: 1; }
+  }
+
+  /* ——— Loader ——— */
+  .loader {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center;
+    background: var(--paper); color: var(--taupe-dk);
+    transition: opacity .9s ease .1s, visibility .9s ease .1s;
+  }
+  html:not(.js) .loader { display: none; }
+  .loaded .loader { opacity: 0; visibility: hidden; }
+  .loader .spark { width: 30px; height: 34px; animation: loaderSpark 1.4s var(--ease) both; }
+  @keyframes loaderSpark { from { transform: scale(0) rotate(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ——— Small type ——— */
+  .label {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 38px; padding: 0 16px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 450; letter-spacing: .01em; white-space: nowrap;
+  }
+  .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #6f8a52; flex: none; }
+  .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #6f8a52; animation: ping 2.4s var(--ease) infinite; }
+  @keyframes ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+  /* ——— Hero ——— */
+  .hero { padding: var(--frame); }
+  .panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: calc(100vh - var(--frame) * 2); min-height: calc(100svh - var(--frame) * 2);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 46%, #bcb09c 0%, rgba(188,176,156,0) 70%),
+      linear-gradient(180deg, var(--taupe-lt) 0%, var(--taupe) 55%, var(--taupe-dk) 100%);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: clamp(16px, 2.4vw, 30px);
+  }
+  .panel::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .14; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .18  0 0 0 0 .15  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  #topo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2.4s ease; }
+  .loaded #topo { opacity: 1; }
+  .panel > * { position: relative; z-index: 1; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--logo); font-size: clamp(14px, 1.3vw, 17px); letter-spacing: .08em; color: var(--ink); }
+  .brand .spark { width: 13px; height: 15px; color: var(--ink); }
+  .lang { display: flex; padding: 4px; gap: 2px; border-radius: 999px; background: rgba(244, 240, 233, .28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .lang button {
+    border: 0; background: none; cursor: pointer; color: var(--ink);
+    font: inherit; font-size: 12px; font-weight: 500; letter-spacing: .08em;
+    height: 32px; min-width: 40px; padding: 0 10px; border-radius: 999px;
+    transition: background .4s var(--ease), color .4s var(--ease);
+  }
+  .lang button:hover { background: rgba(244, 240, 233, .35); }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  .hero-center { display: grid; place-items: center; text-align: center; padding: 40px 0; }
+  .parallax { will-change: transform; transform: translate3d(0, calc(var(--sy, 0) * -.18px), 0); }
+  .hero-center .spark { width: clamp(24px, 2.4vw, 32px); height: auto; aspect-ratio: 36 / 40; margin: 0 auto; color: var(--ink); }
+
+  .logo { transition: opacity 1.8s ease .2s, filter 2.2s var(--ease) .2s; }
+  .js .logo { opacity: 0; filter: blur(12px); }
+  .loaded .logo { opacity: 1; filter: blur(0); }
+  .wordmark {
+    margin: .08em 0 .12em; padding-left: .1em;
+    font-family: var(--logo); font-weight: 300;
+    font-size: clamp(5rem, 20vw, 16.5rem);
+    line-height: 1.1; letter-spacing: .1em;
+    color: var(--ink);
+  }
+  .js .wordmark { letter-spacing: .3em; padding-left: .3em; transition: letter-spacing 2.4s var(--ease) .15s, padding-left 2.4s var(--ease) .15s; }
+  .loaded .wordmark { letter-spacing: .1em; padding-left: .1em; }
+
+  .subline {
+    font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.2; color: var(--ink);
+  }
+  .subline i { font-style: italic; }
+
+  .js .fade { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, .9s); }
+  .loaded .fade { opacity: 1; transform: none; }
+
+  .hero-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hero-foot .pill.open { background: var(--paper); color: var(--ink); }
+  .hero-foot .pill.loc { background: rgba(244, 240, 233, .28); color: var(--ink); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .scroll-cue {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid rgba(43, 41, 38, .25); color: var(--ink);
+    transition: background .4s var(--ease), color .4s var(--ease);
+  }
+  .scroll-cue:hover { background: var(--ink); color: var(--paper); }
+  .scroll-cue svg { width: 14px; height: 14px; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+
+  /* ——— Quote ——— */
+  .quote { padding: clamp(110px, 20vh, 220px) var(--gutter); text-align: center; }
+  .quote .spark { width: 20px; height: 23px; margin: 0 auto; color: var(--taupe-dk); }
+  .quote blockquote {
+    margin: clamp(26px, 3.6vw, 40px) auto 0; max-width: 15em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(2.5rem, 6.4vw, 5.6rem);
+    line-height: 1.06; letter-spacing: -.01em; color: var(--ink);
+    text-wrap: balance;
+  }
+  .js .quote .w { opacity: .16; transition: opacity .7s ease; }
+  .js .quote .w.on { opacity: 1; }
+  .quote figcaption { margin-top: clamp(28px, 3.6vw, 40px); }
+
+  /* ——— Story ——— */
+  .story { padding: 0 var(--gutter) clamp(90px, 14vh, 160px); }
+  .story-head {
+    display: grid; grid-template-columns: minmax(160px, 1fr) 3fr; gap: clamp(24px, 4vw, 64px);
+    max-width: 1320px; margin: 0 auto; padding-top: clamp(28px, 3vw, 40px);
+    border-top: 1px solid var(--line);
+  }
+  .story-text {
+    margin: 0; max-width: 21em;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.14; letter-spacing: -.005em; color: var(--ink);
+    text-wrap: pretty;
+  }
+  .story-text em { font-style: italic; color: var(--taupe-dk); }
+
+  .cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.4vw, 20px);
+    max-width: 1320px; margin: clamp(56px, 8vw, 104px) auto 0;
+  }
+  .card {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: clamp(440px, 46vw, 600px);
+    border-radius: var(--radius);
+    padding: clamp(24px, 3.2vw, 44px);
+    display: flex; flex-direction: column;
+    transition: transform .8s var(--ease);
+  }
+  .card.bistro { background: var(--paper-2); }
+  .card.maison { background: var(--sage); }
+  .card .bg-spark {
+    position: absolute; z-index: -1; right: -8%; bottom: -14%; width: 62%; height: auto; aspect-ratio: 36 / 40;
+    color: rgba(255, 255, 255, .55);
+    transition: transform 1.6s var(--ease);
+  }
+  .card.maison .bg-spark { color: rgba(255, 255, 255, .5); }
+  .card:hover .bg-spark { transform: rotate(45deg) scale(1.05); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card .num { font-family: var(--serif); font-size: 20px; color: var(--ink-3); }
+  .card .tag { background: rgba(255, 255, 255, .6); color: var(--ink); height: 32px; font-size: 12.5px; padding: 0 14px; }
+  .card h2 {
+    margin: auto 0 0; padding-top: 64px;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(3.2rem, 6.4vw, 6rem); line-height: .95; letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .card h2 i { font-style: italic; }
+  .card p { margin: 20px 0 0; max-width: 30em; color: var(--ink-2); font-size: clamp(15px, 1.12vw, 17px); line-height: 1.6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+  .chips li { height: 32px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid rgba(43, 41, 38, .18); font-size: 13px; color: var(--ink); }
+
+  /* ——— Newsletter ——— */
+  .newsletter { padding: 0 var(--frame) var(--frame); }
+  .nl-panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: var(--radius);
+    background: var(--moss); color: var(--paper);
+    padding: clamp(80px, 13vw, 170px) var(--gutter);
+    text-align: center;
+  }
+  .nl-panel .glow {
+    position: absolute; z-index: -1; left: 50%; top: -30%; width: 90%; height: 90%; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(198, 207, 179, .2), rgba(198, 207, 179, 0) 65%);
+  }
+  .nl-panel .label { color: var(--leaf); }
+  .nl-panel h2 {
+    margin: 22px auto 18px; max-width: 12em;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(3rem, 7.4vw, 6.6rem); line-height: .98; letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  .nl-panel .lead { max-width: 31em; margin: 0 auto clamp(36px, 5vw, 52px); color: rgba(244, 240, 233, .78); font-size: clamp(15px, 1.2vw, 17.5px); text-wrap: pretty; }
+  .form-wrap { position: relative; max-width: 540px; margin: 0 auto; min-height: 140px; }
+  .field {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px; border-radius: 999px;
+    background: rgba(244, 240, 233, .08);
+    border: 1px solid rgba(244, 240, 233, .24);
+    transition: border-color .4s ease, background .4s ease;
+  }
+  .field:focus-within { border-color: rgba(244, 240, 233, .6); background: rgba(244, 240, 233, .12); }
+  .field.invalid { border-color: #e8a48f; }
+  .field input {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+    color: var(--paper); font: inherit; font-size: 16px; font-weight: 400;
+    height: 48px; padding: 0 18px; caret-color: var(--leaf);
+  }
+  .field input::placeholder { color: rgba(244, 240, 233, .55); }
+  .field input:-webkit-autofill { -webkit-text-fill-color: var(--paper); transition: background-color 9999s; }
+  .submit {
+    flex: none; display: inline-flex; align-items: center; gap: 10px;
+    height: 48px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--paper); color: var(--ink);
+    font: inherit; font-size: 14.5px; font-weight: 500;
+    transition: background .4s var(--ease), transform .4s var(--ease);
+  }
+  .submit:hover { background: #fff; }
+  .submit:active { transform: scale(.97); }
+  .submit svg { width: 16px; height: 16px; transition: transform .5s var(--ease); }
+  .submit:hover svg { transform: translateX(3px); }
+  .form-wrap[data-state="loading"] .submit { pointer-events: none; opacity: .7; }
+  .form-wrap[data-state="loading"] .submit svg { animation: nudge .8s ease-in-out infinite alternate; }
+  @keyframes nudge { from { transform: translateX(-2px); } to { transform: translateX(4px); } }
+  .note { margin: 14px 0 0; font-size: 13px; color: rgba(244, 240, 233, .6); }
+  .msg { min-height: 1.4em; margin: 12px 0 0; font-size: 13.5px; color: #f0b9a6; font-weight: 450; }
+  .msg:empty { min-height: 0; margin: 0; }
+  .msg a { border-bottom: 1px solid currentColor; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .form-wrap form, .success { transition: opacity .7s ease, transform .8s var(--ease), visibility .7s; }
+  .success { position: absolute; inset: 0; display: grid; justify-items: center; align-content: start; gap: 6px; opacity: 0; visibility: hidden; transform: translateY(12px); }
+  .form-wrap[data-state="done"] form { opacity: 0; visibility: hidden; transform: translateY(-12px); }
+  .form-wrap[data-state="done"] .success { opacity: 1; visibility: visible; transform: none; }
+  .success .spark { width: 24px; height: 27px; margin-bottom: 10px; color: var(--leaf); transform: scale(0) rotate(-90deg); }
+  .form-wrap[data-state="done"] .success .spark { transform: none; transition: transform 1.3s var(--ease) .15s; }
+  .success .s-title { font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.15; }
+  .success .s-text { color: rgba(244, 240, 233, .75); font-size: 15px; }
+
+  /* ——— Footer ——— */
+  footer { padding: clamp(56px, 7vw, 88px) var(--gutter) 0; overflow: hidden; }
+  .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; max-width: 1320px; margin: 0 auto; }
+  .foot-grid .val { display: block; margin-top: 10px; font-size: 15px; color: var(--ink); line-height: 1.6; }
+  .foot-grid a.val { width: fit-content; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
+  .foot-grid a.val:hover { background-size: 100% 1px; }
+  .foot-base {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    max-width: 1320px; margin: 52px auto 0; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3);
+  }
+  .foot-mark {
+    display: flex; justify-content: center; align-items: flex-start; gap: .04em;
+    margin: clamp(28px, 4vw, 56px) 0 0; user-select: none;
+    font-family: var(--logo); font-weight: 300;
+    font-size: 29vw; line-height: .8; letter-spacing: .08em; padding-left: .08em;
+    color: var(--taupe);
+    height: .58em; overflow: hidden;
+  }
+
+  /* ——— Floating pill ——— */
+  .float {
+    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50;
+    display: flex; align-items: center; gap: 14px;
+    padding: 6px 6px 6px 18px; border-radius: 999px;
+    background: rgba(43, 41, 38, .88); color: var(--paper);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 40px rgba(43, 41, 38, .18);
+    transform: translate(-50%, 140%); opacity: 0;
+    transition: transform .8s var(--ease), opacity .5s ease;
+  }
+  .float.show { transform: translate(-50%, 0); opacity: 1; }
+  .float .brand { color: var(--paper); font-size: 15px; }
+  .float .brand .spark { color: var(--leaf); }
+  .float .when { font-size: 13px; color: rgba(244, 240, 233, .7); white-space: nowrap; }
+  .float .cta { height: 38px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; background: var(--leaf); color: var(--moss); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: background .4s ease; }
+  .float .cta:hover { background: #d6dec4; }
+
+  /* ——— Reveal ——— */
+  .js [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease); transition-delay: var(--d, 0s); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* ——— Responsive ——— */
+  @media (max-width: 860px) {
+    .story-head { grid-template-columns: 1fr; gap: 18px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+    .card h2 { padding-top: 120px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero-foot { justify-content: center; }
+    .hero-foot .scroll-cue { display: none; }
+    .field { flex-direction: column; align-items: stretch; border-radius: 26px; padding: 6px; }
+    .field input { text-align: center; }
+    .submit { justify-content: center; }
+    .form-wrap { min-height: 190px; }
+    .float .when { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .parallax { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 36 40"><path fill="currentColor" d="M18 0C18.55 14.5 19.6 18.9 36 20C19.6 21.1 18.55 25.5 18 40C17.45 25.5 16.4 21.1 0 20C16.4 18.9 17.45 14.5 18 0Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="loader" aria-hidden="true"><svg class="spark"><use href="#spark"/></svg></div>
+
+<main>
+  <section class="hero" aria-label="Luca">
+    <div class="panel" id="panel">
+      <canvas id="topo" aria-hidden="true"></canvas>
+
+      <header class="topbar fade" style="--d:1.3s">
+        <span class="brand"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Bistro &amp; Maison</span>
+        <nav class="lang" aria-label="Taal / Langue / Language">
+          <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </nav>
+      </header>
+
+      <div class="hero-center">
+        <div class="parallax">
+          <svg class="spark twinkle fade" style="--d:.9s" aria-hidden="true"><use href="#spark"/></svg>
+          <div class="logo"><h1 class="wordmark">Luca</h1></div>
+          <p class="subline fade" style="--d:1.2s; margin:0">Bistro <i>&amp;</i> Maison</p>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="pill open fade" style="--d:1.5s"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">Opening september 2027</span></span>
+        <a class="scroll-cue fade" href="#citaat" style="--d:1.7s" aria-label="Scroll" data-i18n-aria="hero.scroll"><svg aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+        <span class="pill loc fade" style="--d:1.6s" data-i18n="hero.loc">Barvaux-sur-Ourthe · Durbuy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" id="citaat">
+    <figure style="margin:0">
+      <svg class="spark twinkle" aria-hidden="true" data-reveal><use href="#spark"/></svg>
+      <blockquote lang="fr" id="quoteText">Un peu de vin, un bon festin, et l’envie de revenir demain.</blockquote>
+      <figcaption class="label" data-reveal>Bistro Luca — Durbuy</figcaption>
+    </figure>
+  </section>
+
+  <section class="story" id="verhaal">
+    <div class="story-head">
+      <span class="label" data-reveal data-i18n="intro.label">Het verhaal</span>
+      <p class="story-text" data-reveal style="--d:.1s" data-i18n="intro.text">In de heuvels van de Ourthe opent binnenkort een kleine bistro met een groot hart. Een plek om <em>traag</em> te tafelen, goed te drinken en te blijven <em>logeren</em>.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card bistro" data-reveal>
+        <svg class="bg-spark" aria-hidden="true"><use href="#spark"/></svg>
+        <div class="card-top"><span class="num">01</span><span class="pill tag" data-i18n="b.label">De bistro</span></div>
+        <h2>Bistro <i>Luca</i></h2>
+        <p data-i18n="b.text">Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft — zonder franjes, met veel zorg.</p>
+        <ul class="chips">
+          <li data-i18n="b.c1">Seizoenskeuken</li>
+          <li data-i18n="b.c2">Wijnkelder</li>
+          <li data-i18n="b.c3">Een handvol tafels</li>
+        </ul>
+      </article>
+      <article class="card maison" data-reveal style="--d:.12s">
+        <svg class="bg-spark" aria-hidden="true"><use href="#spark"/></svg>
+        <div class="card-top"><span class="num">02</span><span class="pill tag" data-i18n="m.label">De gîte</span></div>
+        <h2>Maison <i>Luca</i></h2>
+        <p data-i18n="m.text">Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon — op wandelafstand van Durbuy.</p>
+        <ul class="chips">
+          <li data-i18n="m.c1">Gîte</li>
+          <li data-i18n="m.c2">Rust &amp; groen</li>
+          <li data-i18n="m.c3">Vlak bij Durbuy</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="newsletter" id="nieuwsbrief">
+    <div class="nl-panel">
+      <div class="glow" aria-hidden="true"></div>
+      <span class="label" data-reveal data-i18n="nl.label">Nieuwsbrief</span>
+      <h2 data-reveal style="--d:.1s" data-i18n="nl.title">Schuif als eerste aan.</h2>
+      <p class="lead" data-reveal style="--d:.2s" data-i18n="nl.text">Ontvang als eerste nieuws over de opening, een voorproefje van de kaart en de eerste mogelijkheid om te reserveren.</p>
+
+      <div class="form-wrap" data-reveal style="--d:.3s" data-state="idle" id="formWrap">
+        <form id="newsletter" novalidate>
+          <label for="email" class="sr-only" data-i18n="nl.placeholder">Je e-mailadres</label>
+          <div class="field" id="field">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Je e-mailadres" data-i18n-ph="nl.placeholder" aria-describedby="formMsg formNote">
+            <button class="submit" type="submit"><span data-i18n="nl.button">Inschrijven</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+          <p class="note" id="formNote" data-i18n="nl.note">Enkel nieuws van Luca, nooit spam. Uitschrijven kan altijd met één klik.</p>
+        </form>
+        <div class="success" role="status" aria-live="polite">
+          <svg class="spark" aria-hidden="true"><use href="#spark"/></svg>
+          <div class="s-title" data-i18n="nl.successTitle">Merci — tot binnenkort aan tafel.</div>
+          <div class="s-text" data-i18n="nl.successText">Je staat op de lijst. We laten van ons horen zodra er nieuws is.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <span class="label">Contact</span>
+      <a class="val" href="mailto:info@luca-bistro.com">info@luca-bistro.com</a>
+    </div>
+    <div>
+      <span class="label" data-i18n="foot.loc">Locatie</span>
+      <span class="val" data-i18n="foot.addr">Barvaux-sur-Ourthe<br>6940 Durbuy, België</span>
+    </div>
+    <div>
+      <span class="label">Opening</span>
+      <span class="val" data-i18n="hero.open">September 2027</span>
+    </div>
+    <div>
+      <span class="label" data-i18n="foot.follow">Volg ons</span>
+      <span class="val" data-i18n="foot.soon">Binnenkort op Instagram</span>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Luca — Bistro &amp; Maison</span>
+    <span>luca-bistro.com</span>
+  </div>
+  <div class="foot-mark" aria-hidden="true">Luca</div>
+</footer>
+
+<div class="float" id="float" aria-hidden="true">
+  <span class="brand"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Luca</span>
+  <span class="when" data-i18n="hero.badge">Opening september 2027</span>
+  <a class="cta" href="#nieuwsbrief" tabindex="-1" data-i18n="float.cta">Blijf op de hoogte</a>
+</div>
+
+<script>
+(() => {
+  /* ———————————————————————————————————————————
+     Configuratie
+     newsletterEndpoint: URL die een POST met JSON { email, language, source }
+     ontvangt (bv. Formspree "https://formspree.io/f/xxxx", een Brevo/Mailchimp
+     proxy of een eigen API). Leeg laten = demo-modus (toont enkel de bevestiging).
+     ——————————————————————————————————————————— */
+  const CONFIG = {
+    newsletterEndpoint: ''
+  };
+
+  const I18N = {
+    nl: {
+      'doc.title': 'Luca — Bistro & Maison · Durbuy | Binnenkort',
+      'doc.desc': 'Luca — een intieme bistro en gîte in Barvaux-sur-Ourthe, Durbuy. Opening september 2027. Schrijf je in voor de nieuwsbrief.',
+      'hero.badge': 'Opening september 2027',
+      'hero.loc': 'Barvaux-sur-Ourthe · Durbuy',
+      'hero.open': 'September 2027',
+      'hero.scroll': 'Ontdek meer',
+      'intro.label': 'Het verhaal',
+      'intro.text': 'In de heuvels van de Ourthe opent binnenkort een kleine bistro met een groot hart. Een plek om <em>traag</em> te tafelen, goed te drinken en te blijven <em>logeren</em>.',
+      'b.label': 'De bistro',
+      'b.text': 'Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft — zonder franjes, met veel zorg.',
+      'b.c1': 'Seizoenskeuken', 'b.c2': 'Wijnkelder', 'b.c3': 'Een handvol tafels',
+      'm.label': 'De gîte',
+      'm.text': 'Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon — op wandelafstand van Durbuy.',
+      'm.c1': 'Gîte', 'm.c2': 'Rust &amp; groen', 'm.c3': 'Vlak bij Durbuy',
+      'nl.label': 'Nieuwsbrief',
+      'nl.title': 'Schuif als eerste aan.',
+      'nl.text': 'Ontvang als eerste nieuws over de opening, een voorproefje van de kaart en de eerste mogelijkheid om te reserveren.',
+      'nl.placeholder': 'Je e-mailadres',
+      'nl.button': 'Inschrijven',
+      'nl.note': 'Enkel nieuws van Luca, nooit spam. Uitschrijven kan altijd met één klik.',
+      'nl.successTitle': 'Merci — tot binnenkort aan tafel.',
+      'nl.successText': 'Je staat op de lijst. We laten van ons horen zodra er nieuws is.',
+      'nl.invalid': 'Vul een geldig e-mailadres in.',
+      'nl.error': 'Er ging iets mis. Probeer het later opnieuw of mail ons via <a href="mailto:info@luca-bistro.com">info@luca-bistro.com</a>.',
+      'foot.loc': 'Locatie',
+      'foot.addr': 'Barvaux-sur-Ourthe<br>6940 Durbuy, België',
+      'foot.follow': 'Volg ons',
+      'foot.soon': 'Binnenkort op Instagram',
+      'float.cta': 'Blijf op de hoogte'
+    },
+    fr: {
+      'doc.title': 'Luca — Bistro & Maison · Durbuy | Bientôt',
+      'doc.desc': 'Luca — un bistro intime et un gîte à Barvaux-sur-Ourthe, Durbuy. Ouverture en septembre 2027. Inscrivez-vous à la newsletter.',
+      'hero.badge': 'Ouverture septembre 2027',
+      'hero.loc': 'Barvaux-sur-Ourthe · Durbuy',
+      'hero.open': 'Septembre 2027',
+      'hero.scroll': 'Découvrir',
+      'intro.label': 'L’histoire',
+      'intro.text': 'Au creux des collines de l’Ourthe ouvrira bientôt un petit bistro au grand cœur. Un lieu pour dîner <em>sans hâte</em>, bien boire et <em>prolonger</em> le séjour.',
+      'b.label': 'Le bistro',
+      'b.text': 'Quelques tables, une carte courte qui suit le fil des saisons et une cave choisie avec soin. Une cuisine sincère, nourrie par le terroir — sans artifice, avec beaucoup d’attention.',
+      'b.c1': 'Cuisine de saison', 'b.c2': 'Cave à vins', 'b.c3': 'Quelques tables',
+      'm.label': 'Le gîte',
+      'm.text': 'Notre gîte, pensé pour se ressourcer pleinement. De l’espace, du silence et de la verdure à perte de vue — à quelques pas de Durbuy.',
+      'm.c1': 'Gîte', 'm.c2': 'Calme &amp; verdure', 'm.c3': 'Près de Durbuy',
+      'nl.label': 'Newsletter',
+      'nl.title': 'Soyez les premiers à table.',
+      'nl.text': 'Recevez en avant-première les nouvelles de l’ouverture, un avant-goût de la carte et la première occasion de réserver.',
+      'nl.placeholder': 'Votre adresse e-mail',
+      'nl.button': 'S’inscrire',
+      'nl.note': 'Uniquement des nouvelles de Luca, jamais de spam. Désinscription en un clic.',
+      'nl.successTitle': 'Merci — à très bientôt à table.',
+      'nl.successText': 'Vous êtes sur la liste. Nous vous écrirons dès qu’il y aura du nouveau.',
+      'nl.invalid': 'Veuillez saisir une adresse e-mail valide.',
+      'nl.error': 'Une erreur s’est produite. Réessayez plus tard ou écrivez-nous à <a href="mailto:info@luca-bistro.com">info@luca-bistro.com</a>.',
+      'foot.loc': 'Adresse',
+      'foot.addr': 'Barvaux-sur-Ourthe<br>6940 Durbuy, Belgique',
+      'foot.follow': 'Suivez-nous',
+      'foot.soon': 'Bientôt sur Instagram',
+      'float.cta': 'Restez informé'
+    },
+    en: {
+      'doc.title': 'Luca — Bistro & Maison · Durbuy | Coming soon',
+      'doc.desc': 'Luca — an intimate bistro and holiday home in Barvaux-sur-Ourthe, Durbuy. Opening September 2027. Join the newsletter.',
+      'hero.badge': 'Opening September 2027',
+      'hero.loc': 'Barvaux-sur-Ourthe · Durbuy',
+      'hero.open': 'September 2027',
+      'hero.scroll': 'Discover more',
+      'intro.label': 'The story',
+      'intro.text': 'In the hills of the Ourthe valley, a small bistro with a big heart is about to open. A place to dine <em>slowly</em>, drink well and <em>stay the night</em>.',
+      'b.label': 'The bistro',
+      'b.text': 'A handful of tables, a short menu that follows the seasons and a carefully curated cellar. Honest cooking with what the region gives us — no frills, plenty of care.',
+      'b.c1': 'Seasonal cooking', 'b.c2': 'Wine cellar', 'b.c3': 'A handful of tables',
+      'm.label': 'The guesthouse',
+      'm.text': 'Our holiday home, made for slowing down. Space, silence and green as far as the eye can see — a short walk from Durbuy.',
+      'm.c1': 'Holiday home', 'm.c2': 'Quiet &amp; green', 'm.c3': 'Near Durbuy',
+      'nl.label': 'Newsletter',
+      'nl.title': 'Be the first at the table.',
+      'nl.text': 'Be the first to hear about the opening, get a taste of the menu and the very first chance to book.',
+      'nl.placeholder': 'Your email address',
+      'nl.button': 'Subscribe',
+      'nl.note': 'Only news from Luca, never spam. Unsubscribe anytime in one click.',
+      'nl.successTitle': 'Thank you — see you at the table.',
+      'nl.successText': 'You’re on the list. We’ll be in touch as soon as there’s news.',
+      'nl.invalid': 'Please enter a valid email address.',
+      'nl.error': 'Something went wrong. Please try again later or email us at <a href="mailto:info@luca-bistro.com">info@luca-bistro.com</a>.',
+      'foot.loc': 'Location',
+      'foot.addr': 'Barvaux-sur-Ourthe<br>6940 Durbuy, Belgium',
+      'foot.follow': 'Follow us',
+      'foot.soon': 'On Instagram soon',
+      'float.cta': 'Stay in the loop'
+    }
+  };
+
+  const root = document.documentElement;
+  const body = document.body;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang = 'nl';
+  const t = key => I18N[lang][key] ?? I18N.nl[key];
+
+  /* ——— Taal ——— */
+  function detectLang() {
+    const param = new URLSearchParams(location.search).get('lang');
+    if (param && I18N[param]) return param;
+    try { const saved = localStorage.getItem('luca-lang'); if (saved && I18N[saved]) return saved; } catch (e) {}
+    for (const l of navigator.languages || [navigator.language || '']) {
+      const code = (l || '').slice(0, 2).toLowerCase();
+      if (I18N[code]) return code;
+    }
+    return 'nl';
+  }
+
+  function splitWords(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const s = document.createElement('span');
+        s.className = 'w';
+        s.textContent = part;
+        frag.appendChild(s);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    return [...el.querySelectorAll('.w')];
+  }
+
+  // Het citaat blijft in het Frans in alle talen.
+  const quoteEl = document.getElementById('quoteText');
+  const quoteWords = reduceMotion ? [] : splitWords(quoteEl);
+
+  const wrap = document.getElementById('formWrap');
+  const form = document.getElementById('newsletter');
+  const input = document.getElementById('email');
+  const field = document.getElementById('field');
+  const msg = document.getElementById('formMsg');
+
+  function setLang(next) {
+    lang = next;
+    root.lang = next;
+    document.title = t('doc.title');
+    document.querySelector('meta[name="description"]').setAttribute('content', t('doc.desc'));
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+    msg.textContent = '';
+    field.classList.remove('invalid');
+    try { localStorage.setItem('luca-lang', next); } catch (e) {}
+  }
+
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  /* ——— Nieuwsbrief ——— */
+  input.addEventListener('input', () => { field.classList.remove('invalid'); msg.textContent = ''; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (wrap.dataset.state === 'loading') return;
+    const email = input.value.trim();
+    if (form.company.value) { wrap.dataset.state = 'done'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      field.classList.add('invalid');
+      msg.innerHTML = t('nl.invalid');
+      input.focus();
+      return;
+    }
+    wrap.dataset.state = 'loading';
+    msg.textContent = '';
+    try {
+      if (CONFIG.newsletterEndpoint) {
+        const res = await fetch(CONFIG.newsletterEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email, language: lang, source: 'luca-bistro.com — coming soon' })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+      } else {
+        await new Promise(r => setTimeout(r, 900));
+        console.info('[Luca] Demo-modus: geen newsletterEndpoint ingesteld, inschrijving niet verstuurd.');
+      }
+      wrap.dataset.state = 'done';
+    } catch (err) {
+      wrap.dataset.state = 'idle';
+      msg.innerHTML = t('nl.error');
+    }
+  });
+
+  /* ——— Topografische lijnen in het hero-paneel ——— */
+  function makeNoise(seed) {
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) p[i] = i;
+    let st = seed;
+    const rand = () => (st = (st * 16807) % 2147483647) / 2147483647;
+    for (let i = 255; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    const perm = new Uint8Array(512);
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    const gx = [1, -1, 1, -1, 1, -1, 0, 0], gy = [1, 1, -1, -1, 0, 0, 1, -1];
+    const F2 = 0.5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+    return (xin, yin) => {
+      const sk = (xin + yin) * F2;
+      const i = Math.floor(xin + sk), j = Math.floor(yin + sk);
+      const t0 = (i + j) * G2;
+      const x0 = xin - (i - t0), y0 = yin - (j - t0);
+      const i1 = x0 > y0 ? 1 : 0, j1 = x0 > y0 ? 0 : 1;
+      const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2;
+      const x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+      const ii = i & 255, jj = j & 255;
+      let n = 0, a, g;
+      a = 0.5 - x0 * x0 - y0 * y0;
+      if (a > 0) { g = perm[ii + perm[jj]] & 7; a *= a; n += a * a * (gx[g] * x0 + gy[g] * y0); }
+      a = 0.5 - x1 * x1 - y1 * y1;
+      if (a > 0) { g = perm[ii + i1 + perm[jj + j1]] & 7; a *= a; n += a * a * (gx[g] * x1 + gy[g] * y1); }
+      a = 0.5 - x2 * x2 - y2 * y2;
+      if (a > 0) { g = perm[ii + 1 + perm[jj + 1]] & 7; a *= a; n += a * a * (gx[g] * x2 + gy[g] * y2); }
+      return 70 * n;
+    };
+  }
+
+  const panel = document.getElementById('panel');
+  const canvas = document.getElementById('topo');
+  const ctx = canvas.getContext('2d');
+  const noise = makeNoise(2027);
+  // Marching squares: edges 0=top 1=right 2=bottom 3=left, bits tl=8 tr=4 br=2 bl=1
+  const CASES = [null, [3, 2], [2, 1], [3, 1], [0, 1], [0, 1, 3, 2], [0, 2], [0, 3], [0, 3], [0, 2], [0, 3, 1, 2], [0, 1], [3, 1], [1, 2], [3, 2], null];
+  const L0 = -1.3, STEP = 0.1;
+  let W = 0, H = 0, cell = 10, cols = 0, rows = 0, grid = null;
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0, amp: 0, tamp: 0, init: false };
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = panel.clientWidth; H = panel.clientHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cell = W < 700 ? 12 : 10;
+    cols = Math.ceil(W / cell) + 1;
+    rows = Math.ceil(H / cell) + 1;
+    grid = new Float32Array(cols * rows);
+    if (!ptr.init) { ptr.x = ptr.tx = W * .5; ptr.y = ptr.ty = H * .5; ptr.init = true; }
+    if (reduceMotion) draw(12);
+  }
+
+  function draw(time) {
+    const s = cell, g = grid;
+    const sig = Math.min(W, H) * .24, sig2 = 2 * sig * sig;
+    for (let j = 0; j < rows; j++) {
+      const y = j * s;
+      for (let i = 0; i < cols; i++) {
+        const x = i * s;
+        let v = noise(x * .0015 + time * .016, y * .0015 - time * .005) * .72
+              + noise(x * .0042 - time * .011 + 31.7, y * .0042 + time * .008 - 12.3) * .28;
+        if (ptr.amp > .002) { const dx = x - ptr.x, dy = y - ptr.y; v += ptr.amp * .55 * Math.exp(-(dx * dx + dy * dy) / sig2); }
+        g[j * cols + i] = v;
+      }
+    }
+    const minor = new Path2D(), major = new Path2D();
+    for (let j = 0; j < rows - 1; j++) {
+      const y = j * s;
+      for (let i = 0; i < cols - 1; i++) {
+        const x = i * s;
+        const tl = g[j * cols + i], tr = g[j * cols + i + 1], bl = g[(j + 1) * cols + i], br = g[(j + 1) * cols + i + 1];
+        const mn = Math.min(tl, tr, bl, br), mx = Math.max(tl, tr, bl, br);
+        const k0 = Math.ceil((mn - L0) / STEP), k1 = Math.floor((mx - L0) / STEP);
+        for (let k = k0; k <= k1; k++) {
+          const lv = L0 + k * STEP;
+          const c = (tl > lv ? 8 : 0) | (tr > lv ? 4 : 0) | (br > lv ? 2 : 0) | (bl > lv ? 1 : 0);
+          const segs = CASES[c];
+          if (!segs) continue;
+          const path = k % 5 === 0 ? major : minor;
+          for (let q = 0; q < segs.length; q++) {
+            let px, py;
+            switch (segs[q]) {
+              case 0: px = x + s * (lv - tl) / (tr - tl); py = y; break;
+              case 1: px = x + s; py = y + s * (lv - tr) / (br - tr); break;
+              case 2: px = x + s * (lv - bl) / (br - bl); py = y + s; break;
+              default: px = x; py = y + s * (lv - tl) / (bl - tl);
+            }
+            if (q % 2 === 0) path.moveTo(px, py); else path.lineTo(px, py);
+          }
+        }
+      }
+    }
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(0, 1);
+    ctx.lineWidth = .8;
+    ctx.strokeStyle = 'rgba(250,246,238,.16)';
+    ctx.stroke(minor);
+    ctx.strokeStyle = 'rgba(250,246,238,.26)';
+    ctx.stroke(major);
+    ctx.restore();
+    ctx.lineWidth = .8;
+    ctx.strokeStyle = 'rgba(43,41,38,.07)';
+    ctx.stroke(minor);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(43,41,38,.14)';
+    ctx.stroke(major);
+  }
+
+  let running = false, visible = true, last = 0;
+  const t0 = performance.now();
+  function frame(now) {
+    if (!running) return;
+    requestAnimationFrame(frame);
+    if (now - last < 33) return;
+    last = now;
+    ptr.x += (ptr.tx - ptr.x) * .09;
+    ptr.y += (ptr.ty - ptr.y) * .09;
+    ptr.amp += (ptr.tamp - ptr.amp) * .05;
+    draw((now - t0) / 1000 + 12);
+  }
+  function start() { if (!running && !reduceMotion && visible && !document.hidden) { running = true; requestAnimationFrame(frame); } }
+  function stop() { running = false; }
+
+  function aim(e) {
+    const r = panel.getBoundingClientRect();
+    ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top; ptr.tamp = 1;
+  }
+  panel.addEventListener('pointermove', aim, { passive: true });
+  panel.addEventListener('pointerdown', aim, { passive: true });
+  panel.addEventListener('pointerleave', () => { ptr.tamp = 0; });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }).observe(panel);
+  let resizeRaf;
+  new ResizeObserver(() => { cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(resize); }).observe(panel);
+  resize();
+  start();
+
+  /* ——— Scroll ——— */
+  const floatEl = document.getElementById('float');
+  const nlSection = document.getElementById('nieuwsbrief');
+  let scrollQueued = false;
+  function onScroll() {
+    const vh = innerHeight, sy = scrollY;
+    root.style.setProperty('--sy', reduceMotion ? 0 : Math.min(sy, vh).toFixed(1));
+    if (quoteWords.length) {
+      const r = quoteEl.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height + vh * .3)));
+      const n = Math.round(p * quoteWords.length);
+      quoteWords.forEach((w, i) => w.classList.toggle('on', i < n));
+    }
+    const nl = nlSection.getBoundingClientRect();
+    const show = sy > vh * .8 && nl.top > vh * .9;
+    floatEl.classList.toggle('show', show);
+    floatEl.setAttribute('aria-hidden', String(!show));
+    floatEl.querySelector('.cta').tabIndex = show ? 0 : -1;
+  }
+  addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
+  }, { passive: true });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  /* ——— Start ——— */
+  setLang(detectLang());
+  onScroll();
+  const minDelay = new Promise(r => setTimeout(r, reduceMotion ? 0 : 900));
+  const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2200))]) : Promise.resolve();
+  Promise.all([minDelay, fonts]).then(() => body.classList.add('loaded'));
+})();
+</script>
+</body>
+</html>
