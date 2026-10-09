@@ -189,8 +189,8 @@
   .story-head {
     display: grid; grid-template-columns: minmax(160px, 1fr) 3fr; gap: clamp(24px, 4vw, 64px);
     max-width: 1320px; margin: 0 auto; padding-top: clamp(28px, 3vw, 40px);
-    border-top: 1px solid var(--line);
   }
+  .rule { max-width: 1320px; height: 1px; margin: 0 auto; background: var(--line); }
   .story-text {
     margin: 0; max-width: 21em;
     font-family: var(--serif); font-weight: 400;
@@ -313,13 +313,17 @@
     font-size: 12.5px; color: var(--ink-3);
   }
   .foot-mark {
-    display: flex; justify-content: center; align-items: flex-start; gap: .04em;
+    display: flex; justify-content: center; align-items: flex-start;
     margin: clamp(28px, 4vw, 56px) 0 0; user-select: none;
     font-family: var(--logo); font-weight: 300;
-    font-size: 29vw; line-height: .8; letter-spacing: .08em; padding-left: .08em;
+    font-size: 27vw; line-height: 1; letter-spacing: .08em; padding-left: .08em;
     color: var(--taupe);
-    height: .58em; overflow: hidden;
+    /* Kader stopt op de basislijn: de letters staan tegen de onderkant van de pagina. */
+    height: .835em; overflow: hidden; margin-bottom: 0;
   }
+  .foot-mark span { display: inline-block; }
+  .js .foot-mark span { transform: translate3d(0, 105%, 0); transition: transform 1.6s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .foot-mark.in span { transform: none; }
 
   /* ——— Floating pill ——— */
   .float {
@@ -340,8 +344,31 @@
   .float .cta:hover { background: #d6dec4; }
 
   /* ——— Reveal ——— */
-  .js [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease); transition-delay: var(--d, 0s); }
-  .js [data-reveal].in { opacity: 1; transform: none; }
+  .js [data-reveal] {
+    opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px);
+    transition: opacity 1.2s var(--ease), transform 1.4s var(--ease), filter 1.2s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .js [data-reveal="card"] { transform: translate3d(0, 56px, 0) scale(.965); filter: none; }
+  .js [data-reveal="line"] { opacity: 1; filter: none; transform: scaleX(0); transform-origin: left center; transition: transform 1.8s var(--ease); }
+  .js [data-reveal].in { opacity: 1; transform: none; filter: none; }
+
+  /* Woord voor woord */
+  .wd { display: inline-block; }
+  .js [data-split] .wd {
+    opacity: 0; transform: translate3d(0, .4em, 0); filter: blur(8px);
+    transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease);
+    transition-delay: calc(var(--d, 0s) + var(--i, 0) * 32ms);
+  }
+  .js [data-split].in .wd { opacity: 1; transform: none; filter: none; }
+
+  /* Kinderen na elkaar */
+  .js [data-stagger] > * {
+    opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(4px);
+    transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease);
+    transition-delay: calc(var(--d, 0s) + var(--i, 0) * 80ms);
+  }
+  .js [data-stagger].in > * { opacity: 1; transform: none; filter: none; }
 
   /* ——— Responsive ——— */
   @media (max-width: 860px) {
@@ -354,10 +381,16 @@
   @media (max-width: 560px) {
     .hero-foot { justify-content: center; }
     .hero-foot .scroll-cue { display: none; }
-    .field { flex-direction: column; align-items: stretch; border-radius: 26px; padding: 6px; }
-    .field input { text-align: center; }
-    .submit { justify-content: center; }
-    .form-wrap { min-height: 190px; }
+    .field, .field:focus-within { flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; border-radius: 0; background: none; }
+    .field input {
+      flex: none; height: 56px; padding: 0 24px; border-radius: 999px;
+      background: rgba(244, 240, 233, .08); border: 1px solid rgba(244, 240, 233, .24);
+      transition: border-color .4s ease, background .4s ease;
+    }
+    .field input:focus { border-color: rgba(244, 240, 233, .6); background: rgba(244, 240, 233, .12); }
+    .field.invalid input { border-color: #e8a48f; }
+    .submit { height: 56px; justify-content: center; font-size: 15px; }
+    .form-wrap { min-height: 210px; }
     .float .when { display: none; }
   }
 
@@ -409,35 +442,36 @@
   <section class="quote" id="citaat">
     <figure style="margin:0">
       <svg class="spark twinkle" aria-hidden="true" data-reveal><use href="#spark"/></svg>
-      <blockquote lang="fr" id="quoteText">Un peu de vin, un bon festin, et l’envie de revenir demain.</blockquote>
-      <figcaption class="label" data-reveal>Bistro Luca — Durbuy</figcaption>
+      <blockquote lang="fr" id="quoteText" data-reveal style="--d:.1s">Un peu de vin, un bon festin, et l’envie de revenir demain.</blockquote>
+      <figcaption class="label" data-reveal style="--d:.3s">Bistro Luca — Durbuy</figcaption>
     </figure>
   </section>
 
   <section class="story" id="verhaal">
+    <div class="rule" data-reveal="line" aria-hidden="true"></div>
     <div class="story-head">
-      <span class="label" data-reveal data-i18n="intro.label">Het verhaal</span>
-      <p class="story-text" data-reveal style="--d:.1s" data-i18n="intro.text">In de heuvels van de Ourthe opent binnenkort een kleine bistro met een groot hart. Een plek om <em>traag</em> te tafelen, goed te drinken en te blijven <em>logeren</em>.</p>
+      <span class="label" data-reveal style="--d:.2s" data-i18n="intro.label">Het verhaal</span>
+      <p class="story-text" data-split style="--d:.25s" data-i18n="intro.text">In de heuvels van de Ourthe opent binnenkort een kleine bistro met een groot hart. Een plek om <em>traag</em> te tafelen, goed te drinken en te blijven <em>logeren</em>.</p>
     </div>
 
     <div class="cards">
-      <article class="card bistro" data-reveal>
+      <article class="card bistro" data-reveal="card">
         <svg class="bg-spark" aria-hidden="true"><use href="#spark"/></svg>
-        <div class="card-top"><span class="num">01</span><span class="pill tag" data-i18n="b.label">De bistro</span></div>
-        <h2>Bistro <i>Luca</i></h2>
-        <p data-i18n="b.text">Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft — zonder franjes, met veel zorg.</p>
-        <ul class="chips">
+        <div class="card-top" data-stagger style="--d:.25s"><span class="num">01</span><span class="pill tag" data-i18n="b.label">De bistro</span></div>
+        <h2 data-split style="--d:0.35s">Bistro <i>Luca</i></h2>
+        <p data-reveal style="--d:.55s" data-i18n="b.text">Een handvol tafels, een korte kaart die meebeweegt met de seizoenen en een zorgvuldig gekozen wijnkelder. Eerlijk koken met wat de streek ons geeft — zonder franjes, met veel zorg.</p>
+        <ul class="chips" data-stagger style="--d:.7s">
           <li data-i18n="b.c1">Seizoenskeuken</li>
           <li data-i18n="b.c2">Wijnkelder</li>
           <li data-i18n="b.c3">Een handvol tafels</li>
         </ul>
       </article>
-      <article class="card maison" data-reveal style="--d:.12s">
+      <article class="card maison" data-reveal="card" style="--d:.12s">
         <svg class="bg-spark" aria-hidden="true"><use href="#spark"/></svg>
-        <div class="card-top"><span class="num">02</span><span class="pill tag" data-i18n="m.label">De gîte</span></div>
-        <h2>Maison <i>Luca</i></h2>
-        <p data-i18n="m.text">Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon — op wandelafstand van Durbuy.</p>
-        <ul class="chips">
+        <div class="card-top" data-stagger style="--d:.37s"><span class="num">02</span><span class="pill tag" data-i18n="m.label">De gîte</span></div>
+        <h2 data-split style="--d:0.47s">Maison <i>Luca</i></h2>
+        <p data-reveal style="--d:.67s" data-i18n="m.text">Onze gîte om helemaal tot rust te komen. Ruimte, stilte en groen tot aan de horizon — op wandelafstand van Durbuy.</p>
+        <ul class="chips" data-stagger style="--d:.82s">
           <li data-i18n="m.c1">Gîte</li>
           <li data-i18n="m.c2">Rust &amp; groen</li>
           <li data-i18n="m.c3">Vlak bij Durbuy</li>
@@ -447,13 +481,13 @@
   </section>
 
   <section class="newsletter" id="nieuwsbrief">
-    <div class="nl-panel">
+    <div class="nl-panel" data-reveal="card">
       <div class="glow" aria-hidden="true"></div>
-      <span class="label" data-reveal data-i18n="nl.label">Nieuwsbrief</span>
-      <h2 data-reveal style="--d:.1s" data-i18n="nl.title">Schuif als eerste aan.</h2>
-      <p class="lead" data-reveal style="--d:.2s" data-i18n="nl.text">Ontvang als eerste nieuws over de opening, een voorproefje van de kaart en de eerste mogelijkheid om te reserveren.</p>
+      <span class="label" data-reveal style="--d:.25s" data-i18n="nl.label">Nieuwsbrief</span>
+      <h2 data-split style="--d:.35s" data-i18n="nl.title">Schuif als eerste aan.</h2>
+      <p class="lead" data-reveal style="--d:.6s" data-i18n="nl.text">Ontvang als eerste nieuws over de opening, een voorproefje van de kaart en de eerste mogelijkheid om te reserveren.</p>
 
-      <div class="form-wrap" data-reveal style="--d:.3s" data-state="idle" id="formWrap">
+      <div class="form-wrap" data-reveal style="--d:.75s" data-state="idle" id="formWrap">
         <form id="newsletter" novalidate>
           <label for="email" class="sr-only" data-i18n="nl.placeholder">Je e-mailadres</label>
           <div class="field" id="field">
@@ -475,7 +509,7 @@
 </main>
 
 <footer>
-  <div class="foot-grid">
+  <div class="foot-grid" data-stagger>
     <div>
       <span class="label">Contact</span>
       <a class="val" href="mailto:info@luca-bistro.com">info@luca-bistro.com</a>
@@ -493,11 +527,11 @@
       <span class="val" data-i18n="foot.soon">Binnenkort op Instagram</span>
     </div>
   </div>
-  <div class="foot-base">
+  <div class="foot-base" data-reveal style="--d:.3s">
     <span>© 2026 Luca — Bistro &amp; Maison</span>
     <span>luca-bistro.com</span>
   </div>
-  <div class="foot-mark" aria-hidden="true">Luca</div>
+  <div class="foot-mark" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">u</span><span style="--i:2">c</span><span style="--i:3">a</span></div>
 </footer>
 
 <div class="float" id="float" aria-hidden="true">
@@ -632,7 +666,7 @@
     return 'nl';
   }
 
-  function splitWords(el) {
+  function splitWords(el, cls = 'w') {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -642,14 +676,27 @@
         if (!part) return;
         if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
         const s = document.createElement('span');
-        s.className = 'w';
+        s.className = cls;
         s.textContent = part;
         frag.appendChild(s);
       });
       node.parentNode.replaceChild(frag, node);
     });
-    return [...el.querySelectorAll('.w')];
+    return [...el.querySelectorAll('.' + cls)];
   }
+
+  // Koppen en het verhaal verschijnen woord voor woord.
+  function splitReveal(el) {
+    splitWords(el, 'wd').forEach((w, i) => w.style.setProperty('--i', i));
+  }
+  function replay(el) {
+    if (!el.classList.contains('in')) return;
+    el.classList.remove('in');
+    void el.offsetWidth;
+    el.classList.add('in');
+  }
+  document.querySelectorAll('[data-split]').forEach(splitReveal);
+  document.querySelectorAll('[data-stagger]').forEach(el => [...el.children].forEach((c, i) => c.style.setProperty('--i', i)));
 
   // Het citaat blijft in het Frans in alle talen.
   const quoteEl = document.getElementById('quoteText');
@@ -666,7 +713,10 @@
     root.lang = next;
     document.title = t('doc.title');
     document.querySelector('meta[name="description"]').setAttribute('content', t('doc.desc'));
-    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.innerHTML = t(el.dataset.i18n);
+      if (el.hasAttribute('data-split')) { if (el.classList.contains('in')) el.style.setProperty('--d', '0s'); splitReveal(el); replay(el); }
+    });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
@@ -675,7 +725,26 @@
     try { localStorage.setItem('luca-lang', next); } catch (e) {}
   }
 
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  // Zachte overgang bij het wisselen van taal.
+  let switching = false;
+  async function switchLang(next) {
+    if (next === lang || switching) return;
+    if (reduceMotion || !Element.prototype.animate) { setLang(next); return; }
+    switching = true;
+    const els = [...document.querySelectorAll('[data-i18n]:not([data-split])')]
+      .filter(el => !el.closest('[data-reveal]:not(.in), [data-stagger]:not(.in), .float:not(.show)'));
+    const outs = els.map(el => el.animate(
+      [{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(4px)' }],
+      { duration: 240, easing: 'ease-in', fill: 'forwards' }));
+    await Promise.all(outs.map(a => a.finished.catch(() => {})));
+    setLang(next);
+    outs.forEach(a => a.cancel());
+    els.forEach((el, i) => el.animate(
+      [{ opacity: 0, filter: 'blur(4px)', transform: 'translateY(6px)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
+      { duration: 700, delay: Math.min(i * 12, 240), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    switching = false;
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
 
   /* ——— Nieuwsbrief ——— */
   input.addEventListener('input', () => { field.classList.remove('invalid'); msg.textContent = ''; });
@@ -880,8 +949,8 @@
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  }, { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('[data-reveal], [data-split], [data-stagger], .foot-mark').forEach(el => io.observe(el));
 
   /* ——— Start ——— */
   setLang(detectLang());
